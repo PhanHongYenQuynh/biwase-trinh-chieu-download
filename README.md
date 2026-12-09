@@ -1,2 +1,3 @@
-# biwase-trinh-chieu-download
-Bộ cài BIWASE Trình Chiếu cho macOS và Windows
+# BIWASE Trình Chiếu
+
+Tải phần mềm và xem hướng dẫn tại: https://phanhongyenquynh.github.io/biwase-trinh-chieu-download/
