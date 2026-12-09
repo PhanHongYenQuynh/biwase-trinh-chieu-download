@@ -41,6 +41,13 @@
     .tip { margin: 16px 0 0; padding: 12px 14px; border-radius: 14px; background: rgba(255,255,255,.07); color: var(--muted); }
     .tip b { color: #fff; }
     .why { margin: 0; padding-left: 20px; } .why li { margin: 8px 0; }
+    .split { display: grid; grid-template-columns: 300px 1fr; gap: 20px; align-items: start; }
+    @media (max-width: 700px) { .split { grid-template-columns: 1fr; } .narrow { max-width: 320px; } }
+    .parts { list-style: none; padding: 0; margin: 0; } .parts li { display: flex; gap: 12px; margin: 0 0 16px; }
+    .parts .dot { flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: #0b0f2e; display: grid; place-items: center; font-size: 14px; }
+    .parts li div { color: var(--muted); } .parts li div b:first-child { color: #fff; }
+    figure.narrow b { width: 24px; height: 24px; margin: -12px 0 0 -12px; font-size: 13px; }
+    .scr .lb { position: absolute; inset: 0; display: grid; place-items: center; font: 700 11px -apple-system, "Segoe UI", sans-serif; color: #06283a; text-align: center; }
     .note { border-left: 3px solid var(--accent); padding-left: 12px; }
   </style>
 </head>
@@ -62,7 +69,7 @@
 
   <section>
     <h2>Lần đầu: đăng nhập một lần</h2>
-    <figure><img src="dang-nhap.png" alt="Cửa sổ đăng nhập BIWASE AI"></figure>
+    <figure><img src="dang-nhap.jpg" alt="Cửa sổ đăng nhập BIWASE AI"></figure>
     <ul class="why">
       <li>Bấm <b>Trình chiếu</b>: app mở trang phụ đề của BIWASE AI ngay trong khung.</li>
       <li>Trang đó cần tài khoản, nên <b>lần đầu</b> app mở cửa sổ đăng nhập BIWASE AI như hình.</li>
@@ -71,19 +78,91 @@
   </section>
 
   <section>
-    <h2>Màn hình chính</h2>
+    <h2>Chọn ngôn ngữ: làm trên BIWASE AI</h2>
+    <p class="lead">Ngôn ngữ do <b>link</b> quyết định (nút <b>Trình chiếu</b> trên BIWASE AI), app không có mục chọn ngôn ngữ. Dán link vào <b>khung nào cũng được</b>, kéo khung đặt <b>ở đâu cũng được</b>. Có hai kiểu:</p>
+    <div class="opts">
+      <div class="opt best"><div class="scr"><i class="cp" style="left:3%;top:10%;width:29%;height:80%"><span class="lb">Anh</span></i><i class="cp" style="left:35.5%;top:10%;width:29%;height:80%"><span class="lb">Nhật</span></i><i class="cp" style="left:68%;top:10%;width:29%;height:80%"><span class="lb">Hàn</span></i></div>
+        <h3>Mỗi khung một ngôn ngữ</h3><p>Chọn <b>Thủ công</b> trên BIWASE AI. Người nói tiếng Việt, dịch ra các ngôn ngữ bạn chọn, mỗi khung hiện một ngôn ngữ.</p></div>
+      <div class="opt best"><div class="scr"><i class="cp" style="left:3%;top:10%;width:29%;height:80%"><span class="lb">Việt ⇄ Anh</span></i><i class="cp" style="left:35.5%;top:10%;width:29%;height:80%"><span class="lb">Việt ⇄ Anh</span></i><i class="cp" style="left:68%;top:10%;width:29%;height:80%"><span class="lb">Việt ⇄ Anh</span></i></div>
+        <h3>Các khung giống nhau</h3><p>Chọn <b>Đề xuất</b>. Ai nói tiếng nào thì dịch sang tiếng kia: người nói Anh thì hiện Việt, người nói Việt thì hiện Anh. Khung nào cũng như nhau.</p></div>
+    </div>
+    <ol class="parts" style="margin-top:16px">
+      <li><b class="dot">1</b><div><b>Trên BIWASE AI</b><br>Bấm <b>Trình chiếu</b>, chọn <b>Một màn hình</b> hoặc <b>Hai bên</b>, chọn Đề xuất hoặc Thủ công, rồi <b>Sao chép liên kết</b>.</div></li>
+      <li><b class="dot">2</b><div><b>Trong app</b><br>Dán link vào khung. Link <b>Hai bên</b> tự chia thành hai khung trái và phải. Muốn thêm khung (thêm ngôn ngữ) thì bấm <b>Thêm khung</b> rồi dán link khác.</div></li>
+      <li><b class="dot">3</b><div><b>Đổi ngôn ngữ</b><br>Chọn lại trên BIWASE AI, sao chép link mới, dán lại vào khung.</div></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Màn hình điều khiển</h2>
     <figure>
-      <img src="man-hinh.png" alt="Màn hình điều khiển">
-      <b style="left:31%;top:3%">1</b><b style="left:48%;top:10.5%">2</b><b style="left:13%;top:24%">3</b>
-      <b style="left:89%;top:14%">4</b><b style="left:46.8%;top:84%">5</b><b style="left:21%;top:93.5%">6</b>
+      <img src="man-hinh.jpg" alt="Màn hình điều khiển của app">
+      <b style="left:43.0%;top:3.3%">1</b><b style="left:72.5%;top:10.6%">2</b><b style="left:16.7%;top:23.2%">3</b><b style="left:87.9%;top:14.3%">4</b><b style="left:54%;top:92.1%">5</b><b style="left:16.7%;top:92.5%">6</b>
     </figure>
     <table>
-      <tr><td>1 · Màn chiếu</td><td>Chọn màn LED. Nút bên cạnh cho biết Extend hay Duplicate.</td></tr>
+      <tr><td>1 · Màn chiếu</td><td>Chọn màn LED. Nút bên cạnh cho biết đang Extend hay Duplicate.</td></tr>
       <tr><td>2 · Bố cục</td><td>Chọn mẫu có sẵn, kéo thanh để đổi độ rộng khung.</td></tr>
-      <tr><td>3 · Khung</td><td>Bật tắt, thêm khung (tối đa 4). Kéo khung trên hình giữa để dời, kéo góc để đổi cỡ.</td></tr>
-      <tr><td>4 · Link</td><td>Dán link. Bên dưới chỉnh ngôn ngữ, vị trí, màu nền và chữ.</td></tr>
+      <tr><td>3 · Khung</td><td>Bật tắt từng khung, thêm khung (tối đa 4). Bấm vào để chỉnh bên phải.</td></tr>
+      <tr><td>4 · Link</td><td>Dán link BIWASE AI và chỉnh khung đang chọn (xem mục Khung phụ đề).</td></tr>
       <tr><td>5 · Bắt đầu</td><td>Bắt đầu hoặc kết thúc chiếu.</td></tr>
       <tr><td>6 · Cài đặt</td><td>Đổi phím tắt, Export / Import config.</td></tr>
+    </table>
+    <p class="tip">Kéo khung trên hình giữa để dời, kéo góc để đổi cỡ. Hình giữa hiện đúng như màn LED sẽ chiếu.</p>
+  </section>
+
+  <section>
+    <h2>Bố cục</h2>
+    <table>
+      <tr><td>Toàn màn</td><td>Chỉ slide.</td></tr>
+      <tr><td>Dưới · Trên · Trái · Phải</td><td>Một khung phụ đề ở cạnh đó.</td></tr>
+      <tr><td>Hai bên</td><td>Slide giữa, hai khung hai bên.</td></tr>
+      <tr><td>Song ngữ</td><td>Mỗi bên: tiếng Việt trên, tiếng Anh dưới.</td></tr>
+      <tr><td>Ba bên</td><td>Trái, phải và dưới.</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>Khung phụ đề (bấm Khung 1, 2…)</h2>
+    <div class="split">
+      <figure class="narrow"><img src="khung.png" alt="Bảng chỉnh khung phụ đề"><b style="left:94.0%;top:9.1%">a</b><b style="left:94.0%;top:25.5%">b</b><b style="left:94.0%;top:46.4%">c</b><b style="left:94.0%;top:77.0%">d</b><b style="left:95.3%;top:89.6%">e</b></figure>
+      <ol class="parts"><li><b class="dot">a</b><div><b>Link trình chiếu</b><br>Dán link. Bấm <b>Trình chiếu</b> để chiếu. <b>Tải lại</b> khi khung đứng chữ.</div></li><li><b class="dot">b</b><div><b>Vị trí</b><br>X, Y là góc trên trái; Rộng, Cao là cỡ khung (pixel của màn LED). Thường chỉ cần kéo khung ở hình giữa.</div></li><li><b class="dot">c</b><div><b>Màu phụ đề</b><br>Chọn bộ màu <b>nền và chữ</b>, hoặc màu riêng. Hình giữa hiện đúng như sẽ chiếu.</div></li><li><b class="dot">d</b><div><b>Cỡ chữ</b><br><b>A− / A+</b> đổi cỡ chữ khi đang chiếu.</div></li><li><b class="dot">e</b><div><b>Xoá khung</b><br>Bỏ khung đang chọn.</div></li></ol>
+    </div>
+  </section>
+
+  <section>
+    <h2>Màn chính (bấm Màn chính)</h2>
+    <div class="split">
+      <figure class="narrow"><img src="man-chinh.png" alt="Bảng chỉnh màn chính"><b style="left:94.0%;top:9.1%">a</b><b style="left:94.0%;top:28.9%">b</b><b style="left:94.0%;top:63.3%">c</b><b style="left:94.0%;top:78.7%">d</b></figure>
+      <ol class="parts"><li><b class="dot">a</b><div><b>Nguồn</b><br>Chọn kiểu chiếu slide (xem 4 thẻ bên dưới).</div></li><li><b class="dot">b</b><div><b>Slide</b><br><b>Mở file PowerPoint</b> rồi bấm <b>Bắt đầu</b>, app tự chạy slide và đặt vào giữa. <b>Chiếu cửa sổ khác</b> nếu muốn chiếu một cửa sổ không phải PowerPoint. <b>Khung hình</b>: để Tự động, máy yếu thì chọn 30.</div></li><li><b class="dot">c</b><div><b>Khớp khung</b><br><b>Khung dịch khít slide</b> (nên bật): khung sát mép slide, không có khoảng trống. <b>Cắt thanh tiêu đề</b>: kéo nếu còn thấy viền cửa sổ phía trên slide.</div></li><li><b class="dot">d</b><div><b>Nền màn chiếu</b><br>Màu phần trống quanh slide.</div></li></ol>
+    </div>
+
+    <div class="opts">
+      <div class="opt best"><div class="scr"><i class="cp" style="left:3%;top:6%;width:20%;height:88%"></i><i class="cp" style="right:3%;top:6%;width:20%;height:88%"></i><i class="sl" style="left:26%;top:18%;width:48%;height:64%"></i></div>
+        <h3>PowerPoint <small>NÊN DÙNG</small></h3><p>Slide ở giữa, phụ đề hai bên.</p></div>
+      <div class="opt"><div class="scr"><i class="sl" style="left:0;top:0;width:100%;height:100%"></i><i class="cp" style="left:0;top:0;width:16%;height:100%"></i><i class="cp" style="right:0;top:0;width:16%;height:100%"></i></div>
+        <h3>Phủ toàn màn</h3><p>Slide to hết màn, phụ đề đè lên mép.</p></div>
+      <div class="opt"><div class="scr"><i class="sl" style="left:0;top:0;width:100%;height:100%"></i><em>PDF</em></div>
+        <h3>PDF</h3><p>Chiếu file PDF, không có hiệu ứng.</p></div>
+      <div class="opt"><div class="scr"><i class="cp" style="left:3%;top:6%;width:44%;height:88%"></i><i class="cp" style="right:3%;top:6%;width:44%;height:88%"></i></div>
+        <h3>Không</h3><p>Chỉ chiếu phụ đề.</p></div>
+    </div>
+    <p class="tip"><b>PowerPoint:</b> bấm <b>Mở file PowerPoint</b>, chọn file, rồi bấm <b>Bắt đầu</b>.</p>
+    <p class="tip">Muốn slide to hết màn: bấm <kbd>⌘ Command</kbd> + <kbd>0</kbd> để tắt phụ đề (Windows: <kbd>Ctrl</kbd> + <kbd>0</kbd>). Bấm lại để bật.</p>
+  </section>
+
+  <section>
+    <h2>Cài đặt</h2>
+    <div class="split">
+      <figure class="narrow"><img src="cai-dat.jpg" alt="Hộp Cài đặt"><b style="left:93.5%;top:17.0%">a</b><b style="left:93.5%;top:56.0%">b</b><b style="left:49.2%;top:86.1%">c</b></figure>
+      <ol class="parts"><li><b class="dot">a</b><div><b>Phím tắt</b><br>Bấm vào ô rồi nhấn tổ hợp phím mới.</div></li><li><b class="dot">b</b><div><b>Khôi phục mặc định</b><br>Trả mọi phím về ban đầu.</div></li><li><b class="dot">c</b><div><b>Export / Import config</b><br>App tự nhớ cách dùng rồi. <b>Export config</b> để lưu ra file (giữ riêng cho từng phòng), <b>Import config</b> để nạp vào máy khác.</div></li></ol>
+    </div>
+  </section>
+
+  <section>
+    <h2>Chọn chế độ màn hình</h2>
+    <table>
+      <tr><td>Mac</td><td>Cài đặt Màn hình → <b>Use as Extended Display</b>. Đừng chọn "Choose Window or App" vì sẽ mất phụ đề.</td></tr>
+      <tr><td>Windows</td><td>Bấm <kbd>Win</kbd> + <kbd>P</kbd> → <b>Extend</b>.</td></tr>
     </table>
   </section>
 
@@ -107,52 +186,6 @@
       <tr><td>Bắt đầu chiếu</td><td><kbd>⌘ Command</kbd> + <kbd>Return</kbd></td><td><kbd>Ctrl</kbd> + <kbd>Enter</kbd></td></tr>
       <tr><td>Lật slide</td><td><kbd>←</kbd> <kbd>→</kbd> hoặc bút trình chiếu</td><td><kbd>←</kbd> <kbd>→</kbd> hoặc bút trình chiếu</td></tr>
       <tr><td>Kết thúc chiếu</td><td><kbd>Esc</kbd></td><td><kbd>Esc</kbd></td></tr>
-    </table>
-  </section>
-
-  <section>
-    <h2>Bố cục</h2>
-    <table>
-      <tr><td>Toàn màn</td><td>Chỉ slide.</td></tr>
-      <tr><td>Dưới · Trên · Trái · Phải</td><td>Một khung phụ đề ở cạnh đó.</td></tr>
-      <tr><td>Hai bên</td><td>Slide giữa, hai khung hai bên.</td></tr>
-      <tr><td>Song ngữ</td><td>Mỗi bên: tiếng Việt trên, tiếng Anh dưới.</td></tr>
-      <tr><td>Ba bên</td><td>Trái, phải và dưới.</td></tr>
-    </table>
-  </section>
-
-  <section>
-    <h2>Chiếu slide (bấm "Màn chính")</h2>
-    <div class="opts">
-      <div class="opt best"><div class="scr"><i class="cp" style="left:3%;top:6%;width:20%;height:88%"></i><i class="cp" style="right:3%;top:6%;width:20%;height:88%"></i><i class="sl" style="left:26%;top:18%;width:48%;height:64%"></i></div>
-        <h3>PowerPoint <small>NÊN DÙNG</small></h3><p>Slide ở giữa, phụ đề hai bên.</p></div>
-      <div class="opt"><div class="scr"><i class="sl" style="left:0;top:0;width:100%;height:100%"></i><i class="cp" style="left:0;top:0;width:16%;height:100%"></i><i class="cp" style="right:0;top:0;width:16%;height:100%"></i></div>
-        <h3>Phủ toàn màn</h3><p>Slide to hết màn, phụ đề đè lên mép.</p></div>
-      <div class="opt"><div class="scr"><i class="sl" style="left:0;top:0;width:100%;height:100%"></i><em>PDF</em></div>
-        <h3>PDF</h3><p>Chiếu file PDF, không có hiệu ứng.</p></div>
-      <div class="opt"><div class="scr"><i class="cp" style="left:3%;top:6%;width:44%;height:88%"></i><i class="cp" style="right:3%;top:6%;width:44%;height:88%"></i></div>
-        <h3>Không</h3><p>Chỉ chiếu phụ đề.</p></div>
-    </div>
-    <p class="tip"><b>PowerPoint:</b> bấm <b>Mở file PowerPoint</b>, chọn file, rồi bấm <b>Bắt đầu</b>.</p>
-    <p class="tip">Muốn slide to hết màn: bấm <kbd>⌘ Command</kbd> + <kbd>0</kbd> để tắt phụ đề (Windows: <kbd>Ctrl</kbd> + <kbd>0</kbd>). Bấm lại để bật.</p>
-  </section>
-
-  <section>
-    <h2>Chỉnh từng khung</h2>
-    <table>
-      <tr><td>Ngôn ngữ</td><td>Để "Theo link", hoặc ép Việt, Anh, cả hai.</td></tr>
-      <tr><td>Màu phụ đề</td><td>Chọn màu <b>nền và chữ</b> có sẵn, hoặc màu riêng. Hình giữa app hiện đúng như sẽ chiếu.</td></tr>
-      <tr><td>Cỡ chữ</td><td><b>A− / A+</b> khi đang chiếu.</td></tr>
-      <tr><td>Tải lại</td><td>Dùng khi khung đứng chữ.</td></tr>
-    </table>
-    <p class="lead">App tự nhớ config. Muốn giữ riêng cho từng phòng hoặc chép sang máy khác: Cài đặt → <b>Export config</b>; máy kia dùng <b>Import config</b>.</p>
-  </section>
-
-  <section>
-    <h2>Chọn chế độ màn hình</h2>
-    <table>
-      <tr><td>Mac</td><td>Cài đặt Màn hình → <b>Use as Extended Display</b>. Đừng chọn "Choose Window or App" vì sẽ mất phụ đề.</td></tr>
-      <tr><td>Windows</td><td>Bấm <kbd>Win</kbd> + <kbd>P</kbd> → <b>Extend</b>.</td></tr>
     </table>
   </section>
 
