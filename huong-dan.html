@@ -28,6 +28,18 @@
     ol { padding-left: 22px; margin: 0; } li { margin: 8px 0; }
     figure { margin: 0 0 14px; position: relative; } figure img { width: 100%; border-radius: 14px; display: block; }
     figure b { position: absolute; width: 28px; height: 28px; margin: -14px 0 0 -14px; border-radius: 50%; background: var(--accent); color: #0b0f2e; display: grid; place-items: center; box-shadow: 0 0 0 3px #0b0f2e; }
+    .opts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    @media (max-width: 560px) { .opts { grid-template-columns: 1fr; } }
+    .opt { border: 1px solid var(--line); border-radius: 16px; padding: 12px; background: rgba(255,255,255,.05); }
+    .opt.best { border-color: var(--accent); background: rgba(98,230,255,.09); }
+    .opt h3 { margin: 10px 0 2px; font-size: 16px; } .opt h3 small { color: var(--accent); font-weight: 600; font-size: 12px; margin-left: 6px; }
+    .opt p { margin: 0; color: var(--muted); font-size: 14px; }
+    .scr { position: relative; aspect-ratio: 16 / 9; border-radius: 9px; background: #05060f; overflow: hidden; }
+    .scr i { position: absolute; border-radius: 3px; }
+    .scr .sl { background: #fbfcff; } .scr .cp { background: var(--accent); opacity: .85; }
+    .scr em { position: absolute; inset: 0; display: grid; place-items: center; font: 700 15px -apple-system, "Segoe UI", sans-serif; color: #17123f; font-style: normal; }
+    .tip { margin: 16px 0 0; padding: 12px 14px; border-radius: 14px; background: rgba(255,255,255,.07); color: var(--muted); }
+    .tip b { color: #fff; }
     .note { border-left: 3px solid var(--accent); padding-left: 12px; }
   </style>
 </head>
@@ -100,13 +112,18 @@
 
   <section>
     <h2>Chiếu slide (bấm "Màn chính")</h2>
-    <p class="lead">Muốn slide to hết màn: bấm <kbd>⌘ Command</kbd> + <kbd>0</kbd> để tắt phụ đề (Windows: <kbd>Ctrl</kbd> + <kbd>0</kbd>). Bấm lại để bật.</p>
-    <table>
-      <tr><td>PowerPoint<br>(nên dùng)</td><td>Dùng cho slide làm bằng phần mềm PowerPoint. Bấm <b>Mở file PowerPoint</b>, chọn file, rồi bấm <b>Bắt đầu</b>. Slide hiện ở giữa, phụ đề hai bên, không bị che.</td></tr>
-      <tr><td>Phủ toàn màn</td><td>Slide to hết màn, phụ đề đè lên mép slide. Ít dùng.</td></tr>
-      <tr><td>PDF</td><td>Chiếu file PDF. Không có hiệu ứng.</td></tr>
-      <tr><td>Không</td><td>Chỉ chiếu phụ đề.</td></tr>
-    </table>
+    <div class="opts">
+      <div class="opt best"><div class="scr"><i class="cp" style="left:3%;top:6%;width:20%;height:88%"></i><i class="cp" style="right:3%;top:6%;width:20%;height:88%"></i><i class="sl" style="left:26%;top:18%;width:48%;height:64%"></i></div>
+        <h3>PowerPoint <small>NÊN DÙNG</small></h3><p>Slide ở giữa, phụ đề hai bên.</p></div>
+      <div class="opt"><div class="scr"><i class="sl" style="left:0;top:0;width:100%;height:100%"></i><i class="cp" style="left:0;top:0;width:16%;height:100%"></i><i class="cp" style="right:0;top:0;width:16%;height:100%"></i></div>
+        <h3>Phủ toàn màn</h3><p>Slide to hết màn, phụ đề đè lên mép.</p></div>
+      <div class="opt"><div class="scr"><i class="sl" style="left:0;top:0;width:100%;height:100%"></i><em>PDF</em></div>
+        <h3>PDF</h3><p>Chiếu file PDF, không có hiệu ứng.</p></div>
+      <div class="opt"><div class="scr"><i class="cp" style="left:3%;top:6%;width:44%;height:88%"></i><i class="cp" style="right:3%;top:6%;width:44%;height:88%"></i></div>
+        <h3>Không</h3><p>Chỉ chiếu phụ đề.</p></div>
+    </div>
+    <p class="tip"><b>PowerPoint:</b> bấm <b>Mở file PowerPoint</b>, chọn file, rồi bấm <b>Bắt đầu</b>.</p>
+    <p class="tip">Muốn slide to hết màn: bấm <kbd>⌘ Command</kbd> + <kbd>0</kbd> để tắt phụ đề (Windows: <kbd>Ctrl</kbd> + <kbd>0</kbd>). Bấm lại để bật.</p>
   </section>
 
   <section>
