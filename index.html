@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self'; connect-src https://api.github.com">
+  <title>Tải BIWASE Trình Chiếu</title>
+  <link rel="icon" href="icon.png">
+  <style>
+    :root { color-scheme: dark; --muted: rgba(255,255,255,.74); --glass: rgba(255,255,255,.09); --line: rgba(255,255,255,.16); --accent: #62e6ff; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #fff; -webkit-font-smoothing: antialiased;
+      background: radial-gradient(900px 620px at 78% -8%, rgba(0,170,255,.38), transparent 62%), radial-gradient(760px 560px at 0% 20%, rgba(214,76,190,.36), transparent 60%), linear-gradient(160deg, #2a1458, #0d1440 60%, #0b0f2e) fixed; }
+    main { max-width: 860px; margin: 0 auto; padding: 40px 18px 72px; }
+    a { color: var(--accent); }
+    h1 { font-size: clamp(28px, 6vw, 40px); letter-spacing: -.025em; margin: 0; line-height: 1.15; }
+    h2 { font-size: 19px; letter-spacing: -.01em; margin: 0 0 14px; }
+    .lead { color: var(--muted); margin: 10px 0 0; }
+    .card, section { background: var(--glass); border: 1px solid var(--line); border-radius: 22px; padding: 22px; margin-top: 18px;
+      box-shadow: 0 18px 40px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.1); }
+    .pill { display: inline-block; padding: 9px 18px; border-radius: 999px; border: 1px solid var(--line); background: var(--glass); color: #fff; text-decoration: none; font-weight: 600; }
+    .pill:hover { background: rgba(255,255,255,.18); }
+    .hero { text-align: center; }
+    .hero img { width: 104px; height: 104px; margin-bottom: 14px; filter: drop-shadow(0 16px 28px rgba(0,0,0,.4)); }
+    #main-download { display: flex; justify-content: center; margin: 30px 0 6px; min-height: 64px; }
+    .big { display: inline-flex; flex-direction: column; align-items: center; padding: 16px 40px; border-radius: 999px; color: #fff; text-decoration: none; font-weight: 700; font-size: 19px;
+      background: radial-gradient(circle at 50% 0%, #6fd6ff, #2f7bff 48%, #5a2fd0); box-shadow: 0 0 0 6px rgba(120,170,255,.18), 0 18px 40px rgba(47,123,255,.45); }
+    .big small { font-weight: 500; font-size: 13px; opacity: .85; }
+    .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+    .tile { display: block; padding: 16px; border-radius: 16px; border: 1px solid var(--line); background: rgba(255,255,255,.07); color: #fff; text-decoration: none; }
+    .tile:hover { background: rgba(255,255,255,.16); }
+    .tile.here { border-color: var(--accent); }
+    .tile strong { display: block; } .tile span { color: var(--muted); font-size: 13px; }
+    summary { cursor: pointer; font-weight: 600; }
+  </style>
+</head>
+<body>
+<main>
+  <div class="hero">
+    <img src="icon.png" alt="">
+    <h1>BIWASE Trình Chiếu</h1>
+    <p class="lead">Slide trên màn LED, kèm phụ đề dịch cabin BIWASE AI.</p>
+    <div id="main-download"></div>
+    <p class="lead" id="version">Đang tải danh sách phiên bản…</p>
+    <p><a class="pill" href="huong-dan.html">Hướng dẫn sử dụng</a></p>
+  </div>
+  <section>
+    <h2>Chọn bản theo máy</h2>
+    <div class="tiles" id="latest"></div>
+  </section>
+  <section>
+    <h2>Mở lần đầu</h2>
+    <p><b>Mac:</b> mở file tải về, kéo app vào <b>Applications</b>, mở app một lần, rồi vào <b>System Settings → Privacy &amp; Security → Open Anyway</b>.</p>
+    <p><b>Windows:</b> mở file tải về, bấm <b>More info → Run anyway</b>.</p>
+    <p class="lead">App dùng nội bộ, chưa mua chứng thư ký số nên máy hỏi lại một lần. Chỉ tải từ trang này.</p>
+  </section>
+  <section><details><summary>Phiên bản cũ</summary><div id="older"></div></details></section>
+</main>
+<script src="files.js"></script>
+<script>
+  // Kho công khai chỉ chứa bộ cài, không chứa mã nguồn.
+  const REPO = "PhanHongYenQuynh/biwase-trinh-chieu-download";
+  const KINDS = [
+    { match: "arm64.dmg", label: "Mac chip Apple", note: "M1 trở lên", os: "mac" },
+    { match: "x64.dmg", label: "Mac chip Intel", note: "Máy Mac đời cũ", os: "mac" },
+    { match: ".exe", label: "Windows", note: "Windows 10, 11 (64-bit)", os: "win" },
+  ];
+  const here = /Windows/i.test(navigator.userAgent) ? "win" : /Mac/i.test(navigator.userAgent) ? "mac" : "";
+  const el = (tag, text, props = {}) => Object.assign(document.createElement(tag), { textContent: text }, props);
+  const byId = (id) => document.getElementById(id);
+  const mb = (file) => `${Math.round(file.size / 1048576)} MB`;
+  const link = (file) => ({ href: file.browser_download_url, download: file.name });
+
+  function tiles(box, release) {
+    for (const kind of KINDS) {
+      const file = release.assets.find((a) => a.name.endsWith(kind.match));
+      if (!file) continue;
+      const tile = el("a", "", { ...link(file), className: `tile${kind.os === here ? " here" : ""}` });
+      tile.append(el("strong", kind.label), el("span", `${kind.note} · ${mb(file)}`));
+      box.append(tile);
+    }
+  }
+
+  // Đặt trên máy chủ riêng thì danh sách nằm trong files.js, không cần GitHub
+  (window.BIWASE_RELEASES
+    ? Promise.resolve(window.BIWASE_RELEASES)
+    : fetch(`https://api.github.com/repos/${REPO}/releases?per_page=6`)
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(r.status)))))
+    .then((releases) => {
+      const [latest, ...older] = releases;
+      if (!latest) { byId("version").textContent = "Chưa có phiên bản nào."; return; }
+      byId("version").textContent = `Phiên bản ${latest.tag_name} · ${new Date(latest.published_at).toLocaleDateString("vi-VN")}`;
+      tiles(byId("latest"), latest);
+      // Nút lớn theo máy đang dùng; Mac mặc định chip Apple
+      const kind = KINDS.find((k) => k.os === here);
+      const file = kind && latest.assets.find((a) => a.name.endsWith(kind.match));
+      if (file) {
+        const button = el("a", "", { ...link(file), className: "big" });
+        button.append(el("span", `Tải cho ${here === "mac" ? "Mac" : "Windows"}`), el("small", `${kind.label} · ${mb(file)}`));
+        byId("main-download").append(button);
+      }
+      for (const release of older) {
+        const box = el("div", "", { className: "tiles" });
+        byId("older").append(el("p", `Phiên bản ${release.tag_name}`), box);
+        tiles(box, release);
+      }
+    })
+    .catch(() => { byId("version").textContent = "Không tải được danh sách. Thử lại sau ít phút."; });
+</script>
+</body>
+</html>
