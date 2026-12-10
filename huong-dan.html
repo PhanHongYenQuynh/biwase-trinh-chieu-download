@@ -85,11 +85,12 @@
       <div class="opt best"><img src="bsa-thucong.png" alt="BIWASE AI, Hai bên, Thủ công" style="width:100%;border-radius:10px"><h3>Thủ công</h3><p>Tự chọn ngôn ngữ bên trái và bên phải. <b>Mỗi khung một ngôn ngữ.</b></p></div>
       <div class="opt best"><img src="bsa-dexuat.png" alt="BIWASE AI, Hai bên, Đề xuất" style="width:100%;border-radius:10px"><h3>Đề xuất</h3><p>Mỗi bên tự hiện một trong 2 ngôn ngữ còn lại, khác ngôn ngữ người đang nói.</p></div>
     </div>
-    <ul class="why" style="margin-top:14px">
-      <li><b>Một màn hình</b>: một link cho một khung. <b>Hai bên</b>: app tự chia thành Khung 1 (trái) và Khung 2 (phải). Dán ở khung nào cũng chỉ ra đúng 2 khung.</li>
-      <li>Muốn thêm ngôn ngữ: bấm <b>Thêm khung</b>, dán link khác. Dán khung nào cũng được, đặt khung ở đâu cũng được.</li>
-      <li>Đổi ngôn ngữ: chọn lại trên BIWASE AI, sao chép link mới, dán lại.</li>
-    </ul>
+    <h3 style="margin:22px 0 8px">Dán link vào đâu thì ra gì?</h3>
+    <div class="opts">
+      <div class="opt best"><img src="hai-khung.jpg" alt="Một link Hai bên: Khung 1 bên trái, Khung 2 bên phải" style="width:100%;border-radius:10px"><h3>Dán 1 link Hai bên</h3><p>Ví dụ Việt và Anh. Dán vào <b>Khung 1</b>.<br>Ra: <b>trái tiếng Việt, phải tiếng Anh</b>.</p></div>
+      <div class="opt best"><img src="bon-khung.jpg" alt="Hai link Hai bên: bốn khung" style="width:100%;border-radius:10px"><h3>Dán 2 link Hai bên</h3><p>Link Việt và Anh vào <b>Khung 1</b>, rồi link Nhật và Trung vào <b>Khung 2</b>.<br>Ra 4 khung: <b>trái Việt trên, Anh dưới; phải Nhật trên, Trung dưới</b>.</p></div>
+    </div>
+    <p class="tip">Link <b>Một màn hình</b>: chỉ hiện ở khung bạn dán vào. Muốn đổi ngôn ngữ: sao chép link mới rồi dán lại. Khung báo "Phòng chưa có bản dịch" là phiên họp chưa bật tiếng đó.</p>
   </section>
 
   <section>
@@ -144,6 +145,17 @@
   </section>
 
   <section>
+    <h2>Chiếu hết slide</h2>
+    <div class="split">
+      <div class="scr"><span style="position:absolute;inset:0;display:grid;place-content:center;text-align:center"><b style="font-size:22px">Đã hết slide</b><small style="color:var(--muted)">Bấm Esc để kết thúc</small></span></div>
+      <ol class="parts">
+        <li><b class="dot">1</b><div><b>Kết thúc</b><br>Bấm <kbd>Esc</kbd>.</div></li>
+        <li><b class="dot">2</b><div><b>Xem lại slide trước</b><br>Bấm <b>‹</b>.</div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
     <h2>Phím tắt khi đang chiếu</h2>
     <table>
       <tr><th>Việc</th><th>Mac</th><th>Windows</th></tr>
@@ -173,7 +185,7 @@
     <h2>Gặp sự cố</h2>
     <ul class="why">
       <li><b>Không ra chữ</b>: bật mic trong phiên họp. Vẫn kẹt "Đang lắng nghe": tạo phiên mới, dán link mới.</li>
-      <li><b>Màn chiếu báo "Đã hết slide"</b>: đã tới slide hoặc trang cuối. Bấm <b>Esc</b> (hoặc <kbd>⌘ Command</kbd> + <kbd>Shift</kbd> + <kbd>X</kbd> / <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>X</kbd>) để kết thúc. Muốn xem lại thì bấm <b>‹</b>. Phụ đề vẫn chạy trong lúc đó.</li>
+      <li><b>Màn chiếu báo "Đã hết slide"</b>: xem mục <b>Chiếu hết slide</b> ở trên.</li>
       <li><b>Máy bị đơ, giật</b> (thường là Windows yếu): trong <b>Màn chính → Slide</b> chọn <b>Khung hình 30</b>, đóng bớt app khác. App tự dừng chiếu nếu màn chiếu bị đứng; phím <b>Ctrl + Shift + X</b> luôn kết thúc được.</li>
       <li><b>Chiếu nhầm màn</b>: chọn lại màn chiếu, đổi Duplicate sang Extend.</li>
       <li><b>Màn đen, không thấy slide</b>: Mac → Privacy &amp; Security → <b>Screen Recording</b> → bật cho app, mở lại.</li>
